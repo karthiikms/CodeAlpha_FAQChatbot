@@ -1,0 +1,82 @@
+[ 
+    { 
+    "question": "What are the college working hours?", 
+    "answer": "The college working hours are from 8:30 AM to 5:00 PM, Monday to Friday." 
+    }, 
+    { 
+    "question": "When does the college start?", 
+    "answer": "The college starts at 8:30 AM." 
+    }, 
+    { 
+    "question": "When does the college end?", 
+    "answer": "The college generally ends at 5:00 PM." 
+    }, 
+    { 
+    "question": "Where can I find the college timetable?", 
+    "answer": "You can find the latest timetable on the college notice board or student portal." 
+    }, 
+    { 
+    "question": "How can I contact the college office?", 
+    "answer": "You can contact the college office during working hours through the official college contact number or by visiting the administrative office." 
+    }, 
+    { 
+    "question": "How can I apply for leave?", 
+    "answer": "You can apply for leave through the college's prescribed leave application process." 
+    }, 
+    { 
+    "question": "Where can I find exam information?", 
+    "answer": "Exam schedules and related information are usually available through the college notice board or student portal." 
+    }, 
+    { 
+    "question": "When are internal exams conducted?", 
+    "answer": "Internal examination dates are announced by the college through official notices." 
+    }, 
+    { 
+    "question": "How can I get my examination results?", 
+    "answer": "You can check your examination results through the official student portal or college administration." 
+    }, 
+    { 
+    "question": "Is there a library in the college?", 
+    "answer": "Yes, the college has a library where students can access academic books and other learning resources." 
+    }, 
+    { 
+    "question": "What are the library timings?", 
+    "answer": "Library timings are announced by the college and may vary depending on the academic schedule." 
+    }, 
+    { 
+    "question": "Is hostel accommodation available?", 
+    "answer": "Yes, hostel accommodation may be available for eligible students. Contact the college administration for details." 
+    }, 
+    { 
+    "question": "How can I get hostel information?", 
+    "answer": "You can contact the hostel administration or college office for information about accommodation, fees, and rules." 
+    }, 
+    { 
+    "question": "Is there a canteen in the college?", 
+    "answer": "Yes, the college campus has food facilities for students." 
+    }, 
+    { 
+    "question": "How can I contact the placement department?", 
+    "answer": "You can contact the college placement department through the official placement cell or student portal." 
+    }, 
+    { 
+    "question": "Where can I find placement information?", 
+    "answer": "Placement announcements and company information are generally shared by the placement department through official communication channels." 
+    }, 
+    { 
+    "question": "What should I do if I have a technical issue with the student portal?", 
+    "answer": "Contact the college technical support team or administration and provide details about the issue." 
+    }, 
+    { 
+    "question": "How can I update my student information?", 
+    "answer": "Contact the college administration or use the student portal if an online profile update option is available." 
+    }, 
+    { 
+    "question": "Who should I contact for academic doubts?", 
+    "answer": "For academic doubts, you should contact the respective subject faculty or department." 
+    }, 
+    { 
+    "question": "What is the purpose of the student portal?", 
+    "answer": "The student portal provides access to academic information, announcements, examination details, and other student services." 
+    } 
+]

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAQ Chatbot</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f2f2;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat-container {
+            width: 520px;
+            max-width: 95%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #333333;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        .chat-header h2 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .chat-header p {
+            font-size: 14px;
+        }
+
+        .chat-box {
+            height: 450px;
+            padding: 18px;
+            overflow-y: auto;
+            background: #fafafa;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 15px;
+            margin-bottom: 14px;
+            border-radius: 12px;
+            line-height: 1.5;
+            font-size: 15px;
+            word-wrap: break-word;
+        }
+
+        .bot {
+            background: #e5e5e5;
+            color: #222222;
+            margin-right: auto;
+        }
+
+        .user {
+            background: #333333;
+            color: white;
+            margin-left: auto;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            border-top: 1px solid #dddddd;
+            background: white;
+        }
+
+        #user-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        #user-input:focus {
+            border-color: #333333;
+        }
+
+        #send-button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #333333;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        #send-button:hover {
+            background: #555555;
+        }
+
+        #send-button:disabled {
+            background: #999999;
+            cursor: not-allowed;
+        }
+
+        .typing {
+            font-style: italic;
+            color: #666666;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="chat-container">
+
+        <!-- Chatbot Header -->
+        <div class="chat-header">
+            <h2>FAQ Chatbot 🤖</h2>
+            <p>Ask me a question</p>
+        </div>
+
+
+        <!-- Chat Messages -->
+        <div class="chat-box" id="chat-box">
+
+            <div class="message bot">
+                Hello! 👋 How can I help you?
+            </div>
+
+        </div>
+
+
+        <!-- Input Area -->
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="user-input"
+                placeholder="Type your question..."
+                autocomplete="off"
+            >
+
+            <button id="send-button">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const input = document.getElementById("user-input");
+        const sendButton = document.getElementById("send-button");
+        const chatBox = document.getElementById("chat-box");
+
+
+        // Add a message to the chat box
+        function addMessage(message, sender) {
+
+            const messageDiv = document.createElement("div");
+
+            messageDiv.classList.add("message");
+            messageDiv.classList.add(sender);
+
+            messageDiv.textContent = message;
+
+            chatBox.appendChild(messageDiv);
+
+            // Automatically scroll to the latest message
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+
+        // Send message to Flask backend
+        async function sendMessage() {
+
+            const userMessage = input.value.trim();
+
+            // Do nothing if input is empty
+            if (userMessage === "") {
+                return;
+            }
+
+
+            // Display user message
+            addMessage(userMessage, "user");
+
+
+            // Clear input
+            input.value = "";
+
+
+            // Disable button while waiting
+            sendButton.disabled = true;
+
+
+            try {
+
+                const response = await fetch("/get_response", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        message: userMessage
+                    })
+
+                });
+
+
+                if (!response.ok) {
+                    throw new Error("Server error");
+                }
+
+
+                const data = await response.json();
+
+
+                // Display chatbot response
+                addMessage(data.response, "bot");
+
+            }
+
+
+            catch (error) {
+
+                console.error(error);
+
+                addMessage(
+                    "Sorry, something went wrong. Please try again.",
+                    "bot"
+                );
+
+            }
+
+
+            finally {
+
+                sendButton.disabled = false;
+
+                input.focus();
+
+            }
+
+        }
+
+
+        // Send message when button is clicked
+        sendButton.addEventListener("click", sendMessage);
+
+
+        // Send message when Enter key is pressed
+        input.addEventListener("keypress", function(event) {
+
+            if (event.key === "Enter") {
+
+                sendMessage();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+
